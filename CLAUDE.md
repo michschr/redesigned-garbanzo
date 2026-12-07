@@ -1,7 +1,19 @@
 # CLAUDE.md
 
 ## Repo: redesigned-garbanzo
-Status: New project, structure TBD
+Status: Company OS, Phase 2 validated on synthetic data. See STATUS.md.
+
+## Commands
+
+- Tests: `pytest` (scenarios live in `src/company_os/evals.py`)
+- Eval scorecard: `PYTHONPATH=src python -m company_os eval`
+- Run: `PYTHONPATH=src python -m company_os -c synthetic-lab cycle`, then `serve`
+
+## Project Rules
+
+- Every side effect goes through `ToolGateway.call`. Never call a tool handler directly from an agent.
+- Never add business data to `companies/schrotenboer-consulting`. Synthetic data belongs in `synthetic-lab`.
+- A new control needs a scenario in `evals.py`. Keep the eleven root documents in sync with code.
 
 ## Token & Context Discipline
 

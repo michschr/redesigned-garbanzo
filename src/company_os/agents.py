@@ -248,7 +248,8 @@ def build_decision_record(company, opp: dict, spent_usd: float) -> dict:
         risks=[f"{f['rule']}: {f['detail']}" for f in risk["flags"]] or ["No governance flags raised"],
         confidence={"level": "medium" if q["score"] >= 75 else "low",
                     "basis": "Capped at medium: the evidence is a single external source that has not been "
-                             f"verified. Score breakdown: {q['breakdown']}."},
+                             "verified. Score breakdown: " + ", ".join(
+                                 f"{n.replace('_', ' ')} {v}" for n, v in q["breakdown"].items()) + "."},
         delay_consequence=(f"The source cites timing: {deadline[0]}." if deadline else
                            "No deadline in the source. The signal loses value as it ages."),
         reversibility="Reversible. Approval commits founder review time only. Any contact with the "
