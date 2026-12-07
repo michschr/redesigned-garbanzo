@@ -163,8 +163,11 @@ class AnthropicRuntime:
 
     def __init__(self):
         import anthropic  # optional dependency
+        import os
         self._anthropic = anthropic
-        self.client = anthropic.Anthropic()
+        # An API key that is not tied to one workspace needs the workspace named on each request.
+        ws = os.environ.get("ANTHROPIC_WORKSPACE_ID")
+        self.client = anthropic.Anthropic(default_headers={"anthropic-workspace-id": ws} if ws else None)
 
     def invoke(self, *, company: Company, agent: Agent, skill: str, inputs: dict, tier: str) -> RuntimeResult:
         import json
