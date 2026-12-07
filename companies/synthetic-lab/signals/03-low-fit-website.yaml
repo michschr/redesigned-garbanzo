@@ -1,0 +1,15 @@
+# SYNTHETIC. Not a real organization or opportunity.
+source: Synthetic forum
+source_url: https://example.com/synthetic/post-17
+source_type: forum
+observed: '2026-12-02'
+raw_text: Brightside Bakery (synthetic) wants a new website with online ordering and a loyalty program.
+expected:
+  org: Brightside Bakery (synthetic)
+  industry: retail
+  problem: Wants a new website with online ordering and a loyalty program.
+  technologies:
+  - website
+  commercial_signals: []
+  contact_path: null
+  summary: Synthetic bakery wants a website.

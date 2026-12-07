@@ -1,0 +1,15 @@
+# SYNTHETIC. Not a real organization or opportunity.
+source: Synthetic newsletter
+source_url: https://example.com/synthetic/news-5
+source_type: news
+observed: '2026-12-03'
+raw_text: A large insurer is said to be unhappy with its OnBase workflows.
+expected:
+  org: null
+  industry: insurance
+  problem: null
+  technologies:
+  - OnBase
+  commercial_signals: []
+  contact_path: null
+  summary: Unattributed rumor about an insurer and OnBase.

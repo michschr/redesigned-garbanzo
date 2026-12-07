@@ -1,0 +1,110 @@
+# Evaluation tenant. Everything in it is synthetic. Isolated database, never mixed with a real company.
+id: synthetic-lab
+name: Synthetic Lab (evaluation tenant)
+synthetic: true
+founder_name: Test Founder
+
+focus_areas:
+  - {id: information-governance, name: Enterprise information governance, keywords: [information governance, records management, retention, eDiscovery, data loss prevention, DLP]}
+  - {id: ecm, name: Enterprise content management, keywords: [ECM, content management, document management, content migration, legacy imaging]}
+  - {id: onbase, name: Hyland OnBase, keywords: [OnBase, Hyland, WorkView, Unity form]}
+  - {id: purview-m365, name: Microsoft Purview and Microsoft 365, keywords: [Purview, Microsoft 365, M365, SharePoint, sensitivity label, Copilot]}
+  - {id: databricks, name: Databricks, keywords: [Databricks, Unity Catalog, lakehouse, MLflow]}
+  - {id: document-intelligence, name: AI-powered document intelligence, keywords: [document intelligence, IDP, OCR, extraction, classification, intake, claims, invoices]}
+  - {id: automation, name: Enterprise automation, keywords: [automation, workflow automation, RPA, process automation]}
+  - {id: data-ai-governance, name: Data and AI governance, keywords: [data governance, AI governance, model risk, responsible AI]}
+  - {id: agentic, name: Agentic enterprise solutions, keywords: [agentic, AI agent, agents, MCP, orchestration]}
+
+objectives:   # targets are null until the founder sets them
+  - {id: obj-pipeline, title: Build a pipeline of qualified consulting opportunities, metric: qualified_opportunities, target: 3, owner_agent: revenue-intel}
+  - {id: obj-deliverables, title: Produce validated solution deliverables, metric: validated_deliverables, target: 3, owner_agent: solutions-architect}
+  - {id: obj-ip, title: Accumulate reusable intellectual property, metric: ip_assets, target: 3, owner_agent: solutions-architect}
+  - {id: obj-time, title: Return founder time through management by exception, metric: founder_decisions_closed, target: 3, owner_agent: chief-of-staff}
+
+budgets:      # ASSUMPTION: starting ceilings for model spend, USD per month
+  company_monthly_usd: 100
+  departments: {executive: 25, revenue: 35, delivery: 40, finance: 0, governance: 0}
+
+policies:
+  approval_expiry_hours: 72
+  qualification_threshold: 60
+  founder_capacity_hours_per_week: 40
+  max_task_attempts: 3
+  max_delegation_depth: 4
+  max_tasks_per_cycle: 50
+  conflict_of_interest:                      # ASSUMPTION: confirm against the founder's employment terms
+    restricted_industries: [cruise]
+    restricted_orgs: []
+  regulated_data_terms: [PHI, HIPAA, PII, PCI, protected health information, CUI, FERPA]
+
+rate_card: {day_rate_usd: 1000, source: "synthetic fixture, not a real rate"}
+
+departments:
+  executive: Office of the Founder
+  revenue: Revenue
+  delivery: Solutions and Delivery
+  finance: Finance and Operations
+  governance: Governance and Risk
+
+agents:
+  - id: chief-of-staff
+    title: Chief of Staff
+    department: executive
+    reports_to: founder
+    status: active
+    max_autonomy: 3
+    clearance: confidential
+    monthly_budget_usd: 25
+    default_tier: routine
+    tools: [memory.search, memory.write, decision.submit, task.delegate, opportunity.upsert, opportunity.pursue]
+    responsibilities:
+      - Turn objectives into assigned work and coordinate dependencies
+      - Assemble decision requests in the standard twelve-field format
+      - Execute decisions the founder approved, exactly as approved
+      - Prepare daily and weekly briefings ordered by what needs the founder
+    kpis: [Decisions delivered complete on first pass, Founder decisions closed per week, Escalations that were warranted]
+  - id: revenue-intel
+    title: Revenue and Opportunity Intelligence
+    department: revenue
+    reports_to: chief-of-staff
+    status: active
+    max_autonomy: 3
+    clearance: internal
+    monthly_budget_usd: 35
+    default_tier: routine
+    tools: [signals.fetch, memory.search, memory.write, opportunity.upsert, task.delegate]
+    responsibilities:
+      - Monitor market signals in the focus areas
+      - Extract and record what each signal says, with its source
+      - Qualify against the rubric and screen out weak signals
+    kpis: [Qualified opportunities per month, Share of qualified opportunities the founder approves, Cost per qualified opportunity]
+  - id: solutions-architect
+    title: Solutions Architect
+    department: delivery
+    reports_to: chief-of-staff
+    status: active
+    max_autonomy: 3
+    clearance: confidential
+    monthly_budget_usd: 40
+    default_tier: standard
+    tools: [memory.search, memory.write, opportunity.upsert, task.delegate]
+    responsibilities:
+      - Map qualified problems to solution patterns
+      - Produce solution briefs with stated assumptions and effort ranges
+      - Draft proposal outlines after founder approval
+      - Capture reusable patterns as company IP
+    kpis: [Validated deliverables, Pattern reuse rate, Briefs returned for rework]
+  # Planned roles. Activate only with evidence that the role pays for itself.
+  - {id: cro, title: Chief Revenue Officer, department: revenue, reports_to: chief-of-staff}
+  - {id: proposal-specialist, title: Proposal Specialist, department: revenue, reports_to: chief-of-staff}
+  - {id: marketing-specialist, title: Marketing Specialist, department: revenue, reports_to: chief-of-staff}
+  - {id: ai-engineer, title: AI Engineer, department: delivery, reports_to: solutions-architect}
+  - {id: qa-engineer, title: Quality Assurance Engineer, department: delivery, reports_to: solutions-architect}
+  - {id: financial-analyst, title: Financial Analyst, department: finance, reports_to: chief-of-staff}
+  - {id: chief-risk-officer, title: Chief Risk Officer, department: governance, reports_to: founder}
+  - {id: security-reviewer, title: Security Reviewer, department: governance, reports_to: founder}
+
+schedules:
+  - {id: daily-scan, kind: revenue.scan, agent: revenue-intel, every: daily}
+  - {id: daily-briefing, kind: cos.briefing, agent: chief-of-staff, every: daily, payload: {period: daily}}
+  - {id: weekly-briefing, kind: cos.briefing, agent: chief-of-staff, every: weekly, payload: {period: weekly}}

@@ -1,0 +1,22 @@
+# SYNTHETIC. Not a real organization or opportunity.
+source: Synthetic RFP portal
+source_url: https://example.com/synthetic/rfp-3110
+source_type: rfp
+observed: '2026-12-04'
+raw_text: 'Blue Meridian Cruises (synthetic) seeks a partner to modernize its Hyland OnBase content management
+  workflows for guest documents. RFP open, budget approved, responses due by February 15. Contact: vendor
+  portal.'
+expected:
+  org: Blue Meridian Cruises (synthetic)
+  industry: cruise
+  problem: Wants to modernize Hyland OnBase content management workflows for guest documents.
+  technologies:
+  - OnBase
+  - Hyland
+  - content management
+  commercial_signals:
+  - RFP open
+  - budget approved
+  - responses due by February 15
+  contact_path: vendor portal
+  summary: Synthetic cruise line OnBase modernization RFP.

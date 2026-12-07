@@ -1,0 +1,22 @@
+id: information-governance-foundation
+name: Information governance foundation on Microsoft Purview
+ip_status: draft
+ownership: company
+match_keywords: [Purview, retention, records management, sensitivity label, information governance, eDiscovery, Microsoft 365, data loss prevention, DLP, data governance, AI governance, Copilot]
+approach: >
+  Establish a defensible retention and classification baseline in Microsoft Purview:
+  inventory content, agree the retention schedule, deploy labels and policies in
+  simulation first, then enforce in stages with measured coverage.
+phases:
+  - Current-state assessment and content inventory
+  - Retention schedule and label taxonomy agreed with legal and records owners
+  - Policy deployment in simulation, then staged enforcement
+  - Operating model, metrics and handover
+effort_days: [20, 45]
+assumptions:
+  - Client holds the Microsoft 365 licensing that Purview features require
+  - A records or legal owner is available to approve the retention schedule
+risks:
+  - Retention decisions are legal decisions the client must own
+  - Licensing gaps can change scope
+reusable_assets: [assessment questionnaire, label taxonomy starter, rollout runbook]

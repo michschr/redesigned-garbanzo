@@ -1,0 +1,23 @@
+id: document-intelligence-intake
+name: AI document intelligence for high-volume intake
+ip_status: draft   # agent-drafted, pending founder validation
+ownership: company
+match_keywords: [document intelligence, intake, classification, extraction, OCR, claims, invoices, forms, mailroom, IDP]
+approach: >
+  Classify and extract from inbound documents with an LLM pipeline, route low-confidence
+  items to human review, and write results to the system of record. Measure accuracy on a
+  labelled sample before any production rollout.
+phases:
+  - Discovery and labelled sample (document types, volumes, target fields)
+  - Extraction pipeline with confidence scoring and evaluation set
+  - Human review queue and system-of-record integration
+  - Pilot on one document class with measured accuracy and cycle time
+effort_days: [15, 35]
+assumptions:
+  - Client can supply a representative, de-identified document sample
+  - One system of record with an available API
+  - Client owns production operations after pilot
+risks:
+  - Regulated content (PHI, PII) needs data handling terms before any sample is shared
+  - Accuracy targets are unknown until the labelled sample exists
+reusable_assets: [evaluation harness, confidence-routing pattern, field schema templates]

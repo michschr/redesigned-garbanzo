@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command Center</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#16202a;--mute:#66717d;--line:#e3e1da;--accent:#0f5c63;--accent-soft:#e3efee;
+--good:#1f7a4d;--warn:#a9650a;--bad:#a8322a;--warn-soft:#fbf1dc;--bad-soft:#f8e4e1;--good-soft:#e2f1e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+nav{background:#101a22;color:#c9d2d9;padding:20px 12px;position:sticky;top:0;height:100vh}
+nav h1{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin:0 8px 20px;font-weight:600}
+nav a{display:flex;justify-content:space-between;padding:9px 10px;border-radius:6px;color:inherit;text-decoration:none;cursor:pointer;font-size:14px}
+nav a.on{background:#1d2b36;color:#fff}
+nav a .n{background:var(--bad);color:#fff;border-radius:10px;padding:0 7px;font-size:12px;line-height:20px}
+main{padding:22px 28px 60px;max-width:1180px;width:100%}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+header h2{margin:0;font-size:22px;font-weight:650}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,input[type=search],textarea{border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 10px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 12px;cursor:pointer;font-size:14px}
+.btn:hover{border-color:#b9b6ab}.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.danger{color:var(--bad);border-color:#e3bdb9}.btn.sm{padding:4px 9px;font-size:13px}
+.banner{background:var(--warn-soft);border:1px solid #ecd49b;color:#6b4204;border-radius:6px;padding:8px 12px;margin-bottom:16px;font-size:14px}
+.banner.halt{background:var(--bad-soft);border-color:#e3bdb9;color:var(--bad);font-weight:600}
+.grid{display:grid;gap:14px}.k5{grid-template-columns:repeat(5,1fr)}.c2{grid-template-columns:1fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);font-weight:600}
+.kpi .v{font-size:26px;font-weight:650;line-height:1.2}.kpi .l{color:var(--mute);font-size:13px}.kpi .s{font-size:12px;color:var(--mute);margin-top:4px}
+.pill{display:inline-block;border-radius:20px;padding:1px 9px;font-size:12px;font-weight:600;background:#eceae4;color:#4b5560;white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)}.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}.pill.acc{background:var(--accent-soft);color:var(--accent)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);align-items:baseline}
+.row:first-of-type{border-top:0}.mute{color:var(--mute)}.small{font-size:13px}
+.bar{height:6px;background:#eceae4;border-radius:3px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.tw{overflow-x:auto}
+.dec{margin-bottom:14px}.dec h4{margin:0 0 4px;font-size:17px}.dec dl{display:grid;grid-template-columns:170px 1fr;gap:6px 14px;margin:12px 0}
+.dec dt{color:var(--mute);font-size:13px}.dec dd{margin:0}.dec ul{margin:0;padding-left:18px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+details summary{cursor:pointer;color:var(--accent);font-size:14px}
+.org{border-left:2px solid var(--line);margin-left:8px;padding-left:16px}
+.agent{padding:10px 0;border-top:1px solid var(--line)}.agent.planned{opacity:.55}
+dialog{border:1px solid var(--line);border-radius:10px;padding:20px;width:min(480px,92vw)}dialog textarea{width:100%;min-height:90px;margin:10px 0}
+.empty{color:var(--mute);padding:14px 0}
+pre.md{white-space:pre-wrap;font:inherit;margin:0}
+@media(max-width:860px){.app{grid-template-columns:1fr}nav{position:fixed;bottom:0;top:auto;height:auto;width:100%;padding:6px;display:flex;overflow-x:auto;z-index:5}
+nav h1{display:none}nav a{flex:0 0 auto;font-size:13px;padding:8px 10px;gap:6px}main{padding:16px 14px 90px}.k5{grid-template-columns:1fr 1fr}.c2{grid-template-columns:1fr}
+.dec dl{grid-template-columns:1fr}.dec dt{margin-top:6px}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav id="nav"><h1>Command Center</h1></nav>
+<main>
+<header><h2 id="title"></h2>
+<div class="tools"><select id="company" aria-label="Company"></select>
+<button class="btn" id="cycle" title="Schedule due work and run the queue">Run cycle</button>
+<button class="btn danger" id="halt"></button></div></header>
+<div id="banners"></div><div id="view"></div>
+</main></div>
+<dialog id="dlg"><form method="dialog"><strong id="dlgT"></strong><div class="small mute" id="dlgH"></div>
+<textarea id="dlgV"></textarea><div class="tools" style="justify-content:flex-end">
+<button class="btn" value="cancel">Cancel</button><button class="btn pri" value="ok">Confirm</button></div></form></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=(v,d=2)=>v==null?'n/a':'$'+Number(v).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+const ago=t=>{const s=Date.now()/1000-t;return s<90?'just now':s<5400?Math.round(s/60)+' min ago':s<129600?Math.round(s/3600)+' h ago':Math.round(s/86400)+' d ago'};
+const words=s=>esc(String(s||'').replace(/_/g,' '));
+let token=sessionStorage.getItem('cc_token')||'';
+if(location.hash.startsWith('#token=')){token=location.hash.slice(7);sessionStorage.setItem('cc_token',token);history.replaceState(null,'',location.pathname)}
+let cid=localStorage.getItem('cc_company')||'', view='overview', ov=null;
+const VIEWS=[['overview','Overview'],['decisions','Decision Inbox'],['org','Organization'],['work','Work'],['intel','Intelligence'],['finance','Financial Controls'],['briefings','Briefings']];
+async function api(path,body){
+  const r=await fetch('/api/'+path,{method:body?'POST':'GET',headers:{'Authorization':'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+  const j=await r.json(); if(!r.ok) throw new Error(j.error||r.status); return j}
+function ask(title,hint,value=''){return new Promise(res=>{$('#dlgT').textContent=title;$('#dlgH').textContent=hint;$('#dlgV').value=value;const d=$('#dlg');d.returnValue='';d.showModal();d.onclose=()=>res(d.returnValue==='ok'?$('#dlgV').value:null)})}
+const STATUS_PILL={verified_fact:['Verified fact','good'],human_decision:['Human decision','good'],agent_conclusion:['Agent conclusion','acc'],assumption:['Assumption','warn'],unverified_external:['Unverified external','warn']};
+const sp=s=>{const p=STATUS_PILL[s]||[s,''];return `<span class="pill ${p[1]}">${esc(p[0])}</span>`};
+const stagePill=s=>`<span class="pill ${s==='blocked_by_governance'||s==='declined'?'bad':s==='awaiting_founder'?'warn':['approved_for_pursuit','proposal_drafted'].includes(s)?'good':''}">${words(s)}</span>`;
+
+function nav(){$('#nav').innerHTML='<h1>Command Center</h1>'+VIEWS.map(([k,l])=>`<a data-v="${k}" class="${k===view?'on':''}"><span>${l}</span>${k==='decisions'&&ov&&ov.decisions_pending?`<span class="n">${ov.decisions_pending}</span>`:''}</a>`).join('');
+  $('#nav').querySelectorAll('a').forEach(a=>a.onclick=()=>{view=a.dataset.v;render()})}
+async function render(){
+  try{ov=await api(cid+'/overview')}catch(e){$('#view').innerHTML=`<div class="card">Could not load: ${esc(e.message)}. Open the link printed by <code>python -m company_os serve</code>.</div>`;return}
+  nav();$('#title').textContent=VIEWS.find(v=>v[0]===view)[1];
+  $('#halt').textContent=ov.halted?'Resume operations':'Emergency stop';
+  $('#banners').innerHTML=(ov.company.synthetic?'<div class="banner">Synthetic evaluation data. Nothing here describes a real organization, opportunity or financial result.</div>':'')+(ov.halted?'<div class="banner halt">Operations are halted. No agent can act until you resume.</div>':'');
+  $('#view').innerHTML=await R[view]();bind()}
+const R={
+async overview(){const f=ov.finance,p=ov.pipeline,w=ov.work;const hp={healthy:'good',attention:'warn',halted:'bad'}[ov.health];
+  const pot=p.potential_usd?`${usd(p.potential_usd.low,0)} to ${usd(p.potential_usd.high,0)}`:'Not estimated';
+  return `<div class="grid k5">
+  <div class="card kpi"><div class="l">Company health</div><div class="v"><span class="pill ${hp}" style="font-size:15px">${esc(ov.health)}</span></div><div class="s">${w.reliability==null?'No executions yet':Math.round(w.reliability*100)+'% execution reliability'}</div></div>
+  <div class="card kpi"><div class="l">Decisions waiting</div><div class="v">${ov.decisions_pending}</div><div class="s">in your inbox</div></div>
+  <div class="card kpi"><div class="l">Qualified opportunities</div><div class="v">${p.open_qualified}</div><div class="s">${p.blocked_by_governance} blocked by governance</div></div>
+  <div class="card kpi"><div class="l">Pipeline potential</div><div class="v" style="font-size:18px">${pot}</div><div class="s">${esc(p.potential_usd?p.potential_usd.basis:p.potential_note)}</div></div>
+  <div class="card kpi"><div class="l">Operating spend, month</div><div class="v">${usd(f.spend_month_usd)}</div><div class="bar"><i style="width:${Math.min(100,f.budget_used_pct)}%"></i></div><div class="s">${f.budget_used_pct}% of ${usd(f.budget_month_usd,0)}</div></div></div>
+  <div class="grid c2" style="margin-top:14px">
+  <div class="card"><h3>Strategic objectives</h3>${ov.objectives.map(o=>`<div class="row"><div>${esc(o.title)}<div class="small mute">Owner: ${esc(o.owner_agent)}</div></div><div style="text-align:right;white-space:nowrap"><strong>${o.current??'n/a'}</strong>${o.target!=null?' / '+o.target:' <span class="pill warn">no target</span>'}${o.target?`<div class="bar" style="width:90px"><i style="width:${Math.min(100,100*(o.current||0)/o.target)}%"></i></div>`:''}</div></div>`).join('')}</div>
+  <div class="card"><h3>Material risks</h3>${ov.risks.length?ov.risks.map(r=>`<div class="row"><div><span class="pill ${r.level==='high'?'bad':r.level==='medium'?'warn':''}">${esc(r.level)}</span> ${esc(r.title)}<div class="small mute">${esc(r.detail)}</div></div></div>`).join(''):'<div class="empty">No material risks identified.</div>'}</div>
+  <div class="card"><h3>Revenue pipeline</h3>${Object.keys(p.by_stage).length?Object.entries(p.by_stage).map(([s,n])=>`<div class="row"><div>${stagePill(s)}</div><strong>${n}</strong></div>`).join(''):'<div class="empty">The pipeline is empty. No signals have been processed.</div>'}</div>
+  <div class="card"><h3>Work</h3>${Object.keys(w.tasks).length?Object.entries(w.tasks).map(([s,n])=>`<div class="row"><div>${words(s)}</div><strong>${n}</strong></div>`).join(''):'<div class="empty">No work has run yet.</div>'}<div class="row"><div>Deliverables on record</div><strong>${w.deliverables}</strong></div></div></div>`},
+async decisions(){const d=await api(cid+'/decisions');const li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  const card=x=>{const r=x.record;return `<div class="card dec"><div class="small mute">Priority ${x.priority} · ${ago(x.created)} · authority: ${esc(x.required_authority)}${x.status==='delegated'?' · delegated to '+esc(x.delegate_to):''}</div>
+  <h4>${esc(x.title)}</h4><div><strong>Recommendation:</strong> ${esc(r.recommendation)}</div>
+  <dl><dt>Business context</dt><dd>${esc(r.context)}</dd>
+  <dt>Supporting evidence</dt><dd>${r.evidence.map(e=>`<div>${sp(e.status)} ${esc(e.claim)} <span class="small mute">(${esc(e.source)})</span></div>`).join('')}</dd>
+  <dt>Options</dt><dd>${li(r.options)}</dd><dt>Expected benefits</dt><dd>${esc(r.expected_benefits)}</dd>
+  <dt>Financial implications</dt><dd>${esc(r.financial_implications)}</dd><dt>Risks</dt><dd>${li(r.risks)}</dd>
+  <dt>Confidence</dt><dd><span class="pill">${esc(r.confidence.level)}</span> ${esc(r.confidence.basis)}</dd>
+  <dt>If delayed</dt><dd>${esc(r.delay_consequence)}</dd><dt>Reversibility</dt><dd>${esc(r.reversibility)}</dd>
+  ${x.action?`<dt>Exact action on approval</dt><dd><code>${esc(x.action.tool)}</code> ${esc(JSON.stringify(x.action.params))}<div class="small mute">Approval binds to this action only (${esc(x.action_hash.slice(0,12))}).</div></dd>`:''}
+  ${(r.addenda||[]).map(a=>`<dt>Analysis added</dt><dd><em>${esc(a.question)}</em><br>${esc(a.answer)}${a.related_knowledge.length?li(a.related_knowledge.map(k=>k.title+' ['+k.status.replace(/_/g,' ')+']')):''}</dd>`).join('')}</dl>
+  <div class="acts" data-id="${esc(x.id)}"><button class="btn pri" data-op="approve">Approve</button><button class="btn" data-op="reject">Reject</button>
+  ${x.action?'<button class="btn" data-op="modify">Modify</button>':''}<button class="btn" data-op="analysis">Request analysis</button><button class="btn" data-op="defer">Defer</button>
+  ${x.action||x.required_authority==='founder'?'':'<button class="btn" data-op="delegate">Delegate</button>'}</div></div>`};
+  return (d.inbox.length?d.inbox.map(card).join(''):'<div class="card empty">Nothing needs your decision.</div>')+
+  `<div class="card"><h3>Previous decisions</h3>${d.history.length?`<div class="tw"><table><tr><th>Decision</th><th>Outcome</th><th>By</th><th>Note</th></tr>${d.history.map(h=>`<tr><td>${esc(h.title)}</td><td><span class="pill ${h.status==='rejected'?'bad':['approved','executed'].includes(h.status)?'good':''}">${words(h.status)}</span></td><td>${esc(h.decided_by||'')}</td><td class="small">${esc(h.note||'')}</td></tr>`).join('')}</table></div>`:'<div class="empty">No decisions recorded yet.</div>'}</div>`},
+async org(){const by={};ov.agents.forEach(a=>(by[a.department]=by[a.department]||[]).push(a));
+  return `<div class="card"><strong>${esc(ov.company.founder)}</strong> <span class="pill good">Founder and CEO</span><div class="small mute">Strategy, capital, relationships, legal commitments, risk tolerance, agent permissions. Holds every level 4 approval.</div>
+  <div class="org">${Object.entries(ov.departments).map(([d,name])=>`<div style="margin-top:16px"><h3 style="margin-bottom:2px">${esc(name)}${d==='governance'?' <span class="pill acc">independent, reports to founder</span>':''}</h3>
+  ${(by[d]||[]).map(a=>`<div class="agent ${a.status!=='active'?'planned':''}"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><strong>${esc(a.title)}</strong> <span class="pill ${a.status==='active'?'good':''}">${esc(a.status)}</span>
+  <div class="small mute">Reports to ${esc(a.reports_to)}${a.status==='active'?` · autonomy level ${a.max_autonomy} · clearance ${words(a.clearance)} · default model tier ${esc(a.default_tier)}`:''}</div></div>
+  ${a.status==='active'?`<div class="small" style="text-align:right">${usd(a.spent_usd)} of ${usd(a.monthly_budget_usd,0)}<br><span class="mute">${a.tasks_done} done · ${a.tasks_failed} failed</span></div>`:''}</div>
+  ${a.status==='active'?`<div class="small" style="margin-top:6px">Now: ${a.current?words(a.current):'<span class="mute">idle</span>'}</div><details><summary>Responsibilities and authority</summary><ul class="small">${a.responsibilities.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><div class="small mute">Tools: ${a.tools.map(esc).join(', ')}</div><div class="small mute">Measured by: ${a.kpis.map(esc).join('; ')}</div></details>`:''}</div>`).join('')||'<div class="empty small">No roles defined.</div>'}</div>`).join('')}</div></div>`},
+async work(){const w=await api(cid+'/work');const tp=s=>`<span class="pill ${s==='done'?'good':s==='failed'?'bad':s==='waiting_approval'?'warn':'acc'}">${words(s)}</span>`;
+  const bad=w.tasks.filter(t=>t.status==='failed');
+  return `<div class="card"><h3>Initiatives in the pipeline</h3>${w.opportunities.length?`<div class="tw"><table><tr><th>Organization</th><th>Problem</th><th>Stage</th><th>Fit</th><th>Updated</th></tr>${w.opportunities.map(o=>`<tr><td>${esc(o.org||'Unknown')}<div class="small mute">${esc(o.industry||'')}</div></td><td class="small">${esc(o.problem||'Not stated in the source')}${o.record.risk?`<div class="mute">${o.record.risk.flags.map(f=>words(f.rule)).join(', ')}</div>`:''}</td><td>${stagePill(o.stage)}</td><td>${o.score??''}</td><td class="small mute">${ago(o.updated)}</td></tr>`).join('')}</table></div>`:'<div class="empty">Nothing in the pipeline.</div>'}</div>
+  <div class="card" style="margin-top:14px"><h3>Failed executions and blockers</h3>${bad.length?bad.map(t=>`<div class="row"><div>${words(t.kind)} <span class="small mute">(${esc(t.agent_id)}, ${t.attempts} attempt(s))</span><div class="small" style="color:var(--bad)">${esc(t.error)}</div></div></div>`).join(''):'<div class="empty">No failed executions.</div>'}</div>
+  <div class="card" style="margin-top:14px"><h3>Assigned work</h3>${w.tasks.length?`<div class="tw"><table><tr><th>Work</th><th>Assigned to</th><th>Status</th><th>Depends on</th><th>Updated</th></tr>${w.tasks.map(t=>`<tr><td>${words(t.kind)}</td><td>${esc(t.agent_id)}</td><td>${tp(t.status)}</td><td class="small mute">${esc(t.parent_id||'')}</td><td class="small mute">${ago(t.updated)}</td></tr>`).join('')}</table></div>`:'<div class="empty">No work recorded.</div>'}</div>`},
+async intel(){return `<div class="card"><div class="tools"><input type="search" id="q" placeholder="Search knowledge, decisions, research, deliverables" style="flex:1;min-width:200px">
+  <select id="kind"><option value="">All types</option><option value="decision">Decisions</option><option value="deliverable">Deliverables</option><option value="signal">Signals</option><option value="briefing">Briefings</option><option value="ip_asset">IP assets</option><option value="strategy">Strategy</option></select><button class="btn pri" id="go">Search</button></div></div><div id="res" style="margin-top:14px"></div>`},
+async finance(){const f=ov.finance;return `<div class="grid k5">
+  <div class="card kpi"><div class="l">Spend this month</div><div class="v">${usd(f.spend_month_usd)}</div><div class="s">of ${usd(f.budget_month_usd,0)} ceiling</div></div>
+  <div class="card kpi"><div class="l">Infrastructure</div><div class="v">${usd(f.infrastructure_usd)}</div><div class="s">local SQLite, no paid services</div></div>
+  <div class="card kpi"><div class="l">Cost per qualified opportunity</div><div class="v">${usd(f.cost_per_qualified_opportunity,4)}</div></div>
+  <div class="card kpi"><div class="l">Cost per deliverable</div><div class="v">${usd(f.cost_per_deliverable,4)}</div></div>
+  <div class="card kpi"><div class="l">Estimated return</div><div class="v">${f.roi_estimate==null?'n/a':f.roi_estimate.toLocaleString()+'x'}</div><div class="s">${esc(f.roi_note)}</div></div></div>
+  <div class="grid c2" style="margin-top:14px"><div class="card"><h3>Departmental budgets</h3>${f.by_department.map(d=>`<div class="row"><div>${esc(d.name)}</div><div>${usd(d.spent_usd)} <span class="mute">of ${d.budget_usd==null?'n/a':usd(d.budget_usd,0)}</span></div></div>`).join('')}</div>
+  <div class="card"><h3>Agent spending</h3>${ov.agents.filter(a=>a.status==='active').map(a=>`<div class="row"><div>${esc(a.title)}</div><div>${usd(a.spent_usd,4)} <span class="mute">of ${usd(a.monthly_budget_usd,0)}</span></div></div>`).join('')}</div></div>
+  <div class="card" style="margin-top:14px"><h3>Model consumption</h3>${f.by_model.length?`<div class="tw"><table><tr><th>Model</th><th>Calls</th><th>Input tokens</th><th>Output tokens</th><th>Cost</th></tr>${f.by_model.map(m=>`<tr><td>${esc(m.model)}</td><td>${m.calls}</td><td>${m.in_tok.toLocaleString()}</td><td>${m.out_tok.toLocaleString()}</td><td>${usd(m.cost,4)}</td></tr>`).join('')}</table></div>`:'<div class="empty">No model usage recorded.</div>'}</div>`},
+async briefings(){const p=sessionStorage.getItem('cc_period')||'daily';const b=await api(cid+'/briefing?period='+p);
+  return `<div class="tools" style="margin-bottom:12px"><button class="btn ${p==='daily'?'pri':''}" data-period="daily">Daily</button><button class="btn ${p==='weekly'?'pri':''}" data-period="weekly">Weekly</button></div>
+  <div class="card"><h3>${esc(b.title)}</h3>${b.sections.map(s=>`<div style="margin-top:12px"><strong>${esc(s.title)}</strong>${s.items.length?`<ul style="margin:4px 0">${s.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:'<div class="small mute">Nothing to report.</div>'}</div>`).join('')}</div>`}};
+function bind(){
+  document.querySelectorAll('.acts button').forEach(b=>b.onclick=async()=>{const id=b.parentElement.dataset.id,op=b.dataset.op;let body={};
+    if(op==='approve'){const n=await ask('Approve this decision','Optional note. Approval covers the exact action shown and nothing else.');if(n===null)return;body={note:n}}
+    if(op==='reject'){const n=await ask('Reject this decision','Reason (recorded in organizational memory).');if(n===null)return;body={note:n}}
+    if(op==='modify'){const n=await ask('Modify, then approve','Changed parameters as JSON. The modified action is what gets approved.','{}');if(n===null)return;try{body={params:JSON.parse(n||'{}')}}catch(e){alert('Not valid JSON');return}}
+    if(op==='analysis'){const n=await ask('Request additional analysis','What do you need answered?');if(!n)return;body={question:n}}
+    if(op==='defer'){const n=await ask('Defer','Days to defer.','3');if(n===null)return;body={days:parseFloat(n)||1}}
+    if(op==='delegate'){const n=await ask('Delegate','Agent id to decide this.','chief-of-staff');if(!n)return;body={to:n.trim()}}
+    try{await api(`${cid}/decisions/${id}/${op}`,body)}catch(e){alert(e.message)}render()});
+  document.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{sessionStorage.setItem('cc_period',b.dataset.period);render()});
+  const go=$('#go');if(go){const run=async()=>{const r=await api(`${cid}/search?q=${encodeURIComponent($('#q').value)}&kind=${$('#kind').value}`);
+    $('#res').innerHTML=r.length?r.map(m=>`<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>${esc(m.title)}</strong><span>${sp(m.status)} <span class="pill">${words(m.kind)}</span> <span class="pill">${words(m.classification)}</span></span></div>
+    <pre class="md small" style="margin-top:6px">${esc(m.body.slice(0,600))}${m.body.length>600?'…':''}</pre><div class="small mute" style="margin-top:6px">Source: ${esc(m.source)}${m.source_url?' · '+esc(m.source_url):''} · by ${esc(m.author)} · ${new Date(m.created*1000).toISOString().slice(0,16).replace('T',' ')} UTC · v${m.version}</div></div>`).join(''):'<div class="card empty">No matching knowledge.</div>'};
+    go.onclick=run;$('#q').onkeydown=e=>{if(e.key==='Enter')run()};run()}}
+$('#cycle').onclick=async()=>{$('#cycle').disabled=true;try{await api(cid+'/cycle',{})}catch(e){alert(e.message)}$('#cycle').disabled=false;render()};
+$('#halt').onclick=async()=>{if(!ov)return;if(!ov.halted&&!confirm('Stop all agent activity for this company?'))return;await api(cid+'/halt',{on:!ov.halted});render()};
+$('#company').onchange=e=>{cid=e.target.value;localStorage.setItem('cc_company',cid);render()};
+(async()=>{try{const cs=await api('companies');if(!cs.find(c=>c.id===cid))cid=(cs.find(c=>!c.synthetic)||cs[0]).id;
+  $('#company').innerHTML=cs.map(c=>`<option value="${esc(c.id)}" ${c.id===cid?'selected':''}>${esc(c.name)}</option>`).join('')}catch(e){}render()})();
+</script>
+</body>
+</html>

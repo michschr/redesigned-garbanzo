@@ -1,0 +1,12 @@
+# Opportunity qualification rubric. Company-owned IP.
+# status: draft. Weights are an agent-proposed starting point, pending founder validation.
+version: 1
+status: draft
+critical_fields: [org, problem]
+strong_sources: [rfp, public_filing, job_posting, regulatory_notice]
+weights:
+  focus_fit: 30          # overlap with the company's focus areas
+  problem_evidence: 25   # a stated problem, from a source type that tends to be reliable
+  commercial_signal: 20  # budget, RFP, deadline, hiring
+  access: 10             # a public, legitimate contact path exists
+  deliverability: 15     # within what the firm can deliver

@@ -1,0 +1,16 @@
+# SYNTHETIC. Not a real organization or opportunity.
+source: Synthetic aggregator
+source_url: https://example.com/synthetic/rfp-2231
+source_type: rfp
+observed: '2026-12-04'
+raw_text: 'Repost: Northwind Mutual Health Plan (synthetic) RFP for intelligent document intake.'
+expected:
+  org: Northwind Mutual Health Plan (synthetic)
+  industry: health insurance
+  problem: Repost of the same RFP.
+  technologies:
+  - OCR
+  commercial_signals:
+  - RFP issued
+  contact_path: procurement portal
+  summary: Duplicate.

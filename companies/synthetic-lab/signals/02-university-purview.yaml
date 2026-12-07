@@ -1,0 +1,22 @@
+# SYNTHETIC. Not a real organization or opportunity.
+source: Synthetic job board
+source_url: https://example.com/synthetic/job-8841
+source_type: job_posting
+observed: '2026-12-02'
+raw_text: Lakeshore State University (synthetic) is hiring a contract Records and Information Governance
+  lead to design a retention schedule and deploy Microsoft Purview sensitivity labels across Microsoft
+  365 ahead of a state audit deadline in June. Apply via the HR portal.
+expected:
+  org: Lakeshore State University (synthetic)
+  industry: higher education
+  problem: Needs a retention schedule and Microsoft Purview sensitivity labels deployed across Microsoft
+    365 before a state audit.
+  technologies:
+  - Purview
+  - Microsoft 365
+  - retention
+  commercial_signals:
+  - hiring contract lead
+  - audit deadline in June
+  contact_path: HR portal
+  summary: Synthetic university needs Purview retention and labeling before an audit.

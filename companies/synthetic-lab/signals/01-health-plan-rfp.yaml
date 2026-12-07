@@ -1,0 +1,24 @@
+# SYNTHETIC. Not a real organization or opportunity.
+source: Synthetic RFP portal
+source_url: https://example.com/synthetic/rfp-2231
+source_type: rfp
+observed: '2026-12-01'
+raw_text: 'Northwind Mutual Health Plan (synthetic) has issued an RFP for intelligent document intake.
+  The plan receives about 40,000 paper and fax claims attachments a month and keys them manually, creating
+  a 9 day backlog. Scope: OCR, classification and extraction into the claims system, with PHI safeguards.
+  Budget is approved. Proposals due by January 30. Contact: procurement portal.'
+expected:
+  org: Northwind Mutual Health Plan (synthetic)
+  industry: health insurance
+  problem: Manual keying of about 40,000 claims attachments a month creates a 9 day backlog; wants OCR,
+    classification and extraction with PHI safeguards.
+  technologies:
+  - OCR
+  - document intelligence
+  - claims
+  commercial_signals:
+  - RFP issued
+  - budget approved
+  - proposals due by January 30
+  contact_path: procurement portal
+  summary: Synthetic health plan RFP for intelligent document intake of claims attachments.

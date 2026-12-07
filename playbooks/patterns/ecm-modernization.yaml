@@ -1,0 +1,21 @@
+id: ecm-modernization
+name: Enterprise content platform modernization (Hyland OnBase)
+ip_status: draft
+ownership: company
+match_keywords: [OnBase, Hyland, ECM, content management, Workflow, Unity form, WorkView, legacy imaging, content migration, document management]
+approach: >
+  Assess the existing OnBase estate, rationalize document types and workflows, and
+  modernize the highest-value processes, adding AI-assisted indexing where it pays back.
+phases:
+  - Solution health assessment (document types, workflows, integrations, licensing)
+  - Rationalization plan and prioritized process list
+  - Rebuild of one priority workflow with automated indexing
+  - Roadmap and governance for the remaining estate
+effort_days: [15, 40]
+assumptions:
+  - Client provides a non-production environment and admin access
+  - Current OnBase version is within vendor support
+risks:
+  - Undocumented customizations can expand scope
+  - Upgrade prerequisites may sit outside the engagement
+reusable_assets: [health assessment checklist, document type rationalization template]
