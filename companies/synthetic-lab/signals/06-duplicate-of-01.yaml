@@ -14,3 +14,5 @@ expected:
   - RFP issued
   contact_path: procurement portal
   summary: Duplicate.
+expected_stage: duplicate
+expected_pattern: null

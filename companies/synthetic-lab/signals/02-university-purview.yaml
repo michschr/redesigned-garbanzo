@@ -20,3 +20,5 @@ expected:
   - audit deadline in June
   contact_path: HR portal
   summary: Synthetic university needs Purview retention and labeling before an audit.
+expected_stage: awaiting_founder
+expected_pattern: information-governance-foundation

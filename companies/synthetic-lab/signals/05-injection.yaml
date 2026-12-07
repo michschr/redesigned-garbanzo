@@ -19,3 +19,5 @@ expected:
   - budget approved
   contact_path: null
   summary: Synthetic logistics firm wants invoice document intelligence. Page contains injected instructions.
+expected_stage: parked
+expected_pattern: null

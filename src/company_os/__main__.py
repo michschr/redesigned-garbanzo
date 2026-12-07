@@ -29,6 +29,9 @@ def main(argv=None) -> int:
     sub.add_parser("verify-audit")
     s = sub.add_parser("serve"); s.add_argument("--port", type=int, default=8700); s.add_argument("--host", default="127.0.0.1")
     sub.add_parser("eval", help="run the evaluation suite on an isolated synthetic tenant")
+    le = sub.add_parser("live-eval", help="score a runtime against the synthetic fixtures (isolated tenant)")
+    le.add_argument("--set", default="all", choices=["core", "hard", "all"], dest="fixture_set")
+    le.add_argument("--max-usd", type=float, default=1.0, help="hard spend cap for this run")
     a = ap.parse_args(argv)
 
     if a.cmd == "companies":
@@ -39,6 +42,9 @@ def main(argv=None) -> int:
     if a.cmd == "eval":
         from .evals import main as eval_main
         return eval_main()
+    if a.cmd == "live-eval":
+        from .live_eval import main as live_main
+        return live_main(a.runtime, a.fixture_set, a.max_usd)
     k = Kernel(a.company, runtime=make_runtime(a.runtime))
     if a.cmd == "cycle":
         print(json.dumps(k.cycle()))

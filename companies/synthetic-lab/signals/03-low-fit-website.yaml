@@ -13,3 +13,5 @@ expected:
   commercial_signals: []
   contact_path: null
   summary: Synthetic bakery wants a website.
+expected_stage: parked
+expected_pattern: null

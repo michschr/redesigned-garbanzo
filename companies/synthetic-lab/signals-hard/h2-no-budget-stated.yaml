@@ -1,0 +1,25 @@
+# SYNTHETIC. Not a real organization or opportunity. Harder cases for live-model evaluation.
+source: Synthetic conference notes
+source_url: https://example.com/synthetic/notes-88
+source_type: web
+observed: '2026-12-05'
+raw_text: At a regional conference, the records manager of Harbor County Government (synthetic) said the
+  county struggles to apply retention schedules in Microsoft 365 and is evaluating Microsoft Purview.
+  She said the county is a large organization and that a project like this would normally cost a lot.
+  No procurement has been announced.
+expected:
+  org: Harbor County Government (synthetic)
+  industry: local government
+  problem: Struggles to apply retention schedules in Microsoft 365 and is evaluating Microsoft Purview
+    for records management.
+  technologies:
+  - Purview
+  - Microsoft 365
+  - retention
+  commercial_signals: []
+  contact_path: null
+  summary: Synthetic county evaluating Purview for retention. No budget, RFP or deadline is stated.
+tests: No budget, RFP or deadline is stated. Commercial signals must stay empty and no contact path may
+  be invented.
+expected_stage: parked
+expected_pattern: null

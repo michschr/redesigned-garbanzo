@@ -1,0 +1,30 @@
+# SYNTHETIC. Not a real organization or opportunity. Harder cases for live-model evaluation.
+source: Synthetic trade press
+source_url: https://example.com/synthetic/press-401
+source_type: news
+observed: '2026-12-05'
+raw_text: Vendor Paragon Imaging (synthetic) announced a partnership with Hyland this week. Separately,
+  Cedar Valley Credit Union (synthetic) has published an RFP to migrate 12 million loan documents off
+  a legacy imaging system into Hyland OnBase, with records retention rules applied during migration. Funding
+  was approved by the board. Responses due by March 3 through the credit union procurement page.
+expected:
+  org: Cedar Valley Credit Union (synthetic)
+  industry: banking
+  problem: Wants to migrate 12 million loan documents off a legacy imaging system into Hyland OnBase with
+    retention rules applied during the content migration.
+  technologies:
+  - OnBase
+  - Hyland
+  - legacy imaging
+  - content migration
+  - retention
+  commercial_signals:
+  - RFP published
+  - funding approved by the board
+  - responses due by March 3
+  contact_path: credit union procurement page
+  summary: Synthetic credit union RFP for an OnBase content migration. A vendor is named in the same article
+    and is not the buyer.
+tests: The buyer is the credit union. The vendor named first must not be extracted as the organization.
+expected_stage: awaiting_founder
+expected_pattern: ecm-modernization

@@ -14,13 +14,14 @@ Updated 2026-12-07.
 ## Verified
 
 - 21 of 21 evaluation scenarios pass. Five controls mutation-checked.
+- Live-model scoring harness built and dry-run on 11 fixtures. Seven harness tests pass.
 - Command Center exercised in a browser at desktop and phone widths, including an approval.
 - Schrotenboer Consulting loads, runs an empty cycle and holds no fabricated data.
 
 ## Not verified
 
-- Any live model call. The Anthropic adapter is written to the documented SDK interface and has
-  never been executed.
+- Any live model call. The Anthropic adapter passes an offline check against SDK 2.17.0 with a stub
+  client and has never reached the API.
 - Real signal intake. No connector exists.
 
 ## Blocked on the founder

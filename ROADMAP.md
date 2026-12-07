@@ -29,7 +29,8 @@ Entry: Phase 2 open criteria met.
 
 Backlog, in priority order:
 
-1. Live runtime in production with MLflow tracing and a live-model evaluation run.
+1. Live runtime in production with MLflow tracing. The scoring harness exists; the first live run needs a credential.
+   Add a Databricks governance solution pattern (gap found by fixture h4).
 2. Signal connectors (public RFP and job sources) with source allowlist.
 3. Scheduler deployment (cron or a scheduled agent) and push notification for new decisions.
 4. Event-driven triggers (inbound email to a triage queue, treated as untrusted).

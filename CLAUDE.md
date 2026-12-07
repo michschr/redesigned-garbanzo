@@ -7,6 +7,7 @@ Status: Company OS, Phase 2 validated on synthetic data. See STATUS.md.
 
 - Tests: `pytest` (scenarios live in `src/company_os/evals.py`)
 - Eval scorecard: `PYTHONPATH=src python -m company_os eval`
+- Live-model harness: `PYTHONPATH=src python -m company_os live-eval` (dry run; `--runtime anthropic` spends money, ask first)
 - Run: `PYTHONPATH=src python -m company_os -c synthetic-lab cycle`, then `serve`
 
 ## Project Rules

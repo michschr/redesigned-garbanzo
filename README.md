@@ -26,10 +26,11 @@ or business application is connected. Those are founder decisions listed in STAT
 
 ```bash
 pip install -e ".[dev]"          # pydantic and pyyaml are the only runtime dependencies
-pytest                           # 21 scenarios
+pytest                           # 21 scenarios plus harness tests
 python -m company_os eval        # same scenarios, writes evals/results/latest.json
 python -m company_os -c synthetic-lab cycle     # run the synthetic company once
 python -m company_os serve       # prints the Command Center link with the founder token
+python -m company_os live-eval   # dry run of the live-model scoring harness, free
 ```
 
 Other commands: `status`, `briefing`, `inbox`, `decide <id> approve|reject|defer|analysis`,
@@ -57,6 +58,7 @@ src/company_os/
   briefing.py    executive metrics and briefings
   server.py      JSON API and Command Center
   evals.py       evaluation scenarios
+  live_eval.py   live-model scoring harness
 docs/research/   technology assessment with sources
 data/            runtime state, git-ignored
 ```

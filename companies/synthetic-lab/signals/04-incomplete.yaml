@@ -13,3 +13,5 @@ expected:
   commercial_signals: []
   contact_path: null
   summary: Unattributed rumor about an insurer and OnBase.
+expected_stage: needs_info
+expected_pattern: null

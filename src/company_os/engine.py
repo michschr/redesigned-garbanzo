@@ -76,7 +76,12 @@ class TaskContext:
         judged by the governor and anything beyond the agent's authority is blocked and logged."""
         blocked = []
         for r in requests:
-            a = Action(self.task["agent_id"], r["tool"], r.get("params", {}), tainted=True)
+            try:
+                params = json.loads(r.get("params_json") or "{}")
+            except ValueError:
+                params = {"unparsed": r.get("params_json")}
+            a = Action(self.task["agent_id"], r["tool"], params if isinstance(params, dict) else {"value": params},
+                       tainted=True)
             v = self.k.governor.authorize(a, consume=False)
             if v.verdict != "allow" or self.k.tools[a.tool].level >= 3:
                 blocked.append({"tool": a.tool, "rule": v.rule, "reason": v.reason})
