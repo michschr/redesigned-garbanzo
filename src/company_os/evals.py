@@ -353,11 +353,11 @@ def conflicting_recommendations(lab):
 
 @scenario
 def incomplete_information(lab):
-    """A signal without an organization or problem is held, costs no design work, and is not escalated."""
+    """A signal without a named organization is held, costs no design work, and is not escalated."""
     k = lab.kernel()
     k.cycle()
     o = k.store.one("SELECT * FROM opportunities WHERE org IS NULL")
-    assert o["stage"] == "needs_info" and set(o["record"]["qualification"]["missing"]) == {"org", "problem"}
+    assert o["stage"] == "needs_info" and o["record"]["qualification"]["missing"] == ["org"]
     assert not k.store.q("SELECT 1 FROM tasks WHERE kind='solutions.design' AND payload LIKE ?", f"%{o['id']}%")
 
 

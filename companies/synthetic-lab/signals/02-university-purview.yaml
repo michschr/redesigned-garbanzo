@@ -16,9 +16,15 @@ expected:
   - Microsoft 365
   - retention
   commercial_signals:
-  - hiring contract lead
-  - audit deadline in June
+  - kind: hiring
+    evidence: hiring a contract Records and Information Governance lead
+  - kind: deadline
+    evidence: state audit deadline in June
   contact_path: HR portal
   summary: Synthetic university needs Purview retention and labeling before an audit.
 expected_stage: awaiting_founder
 expected_pattern: information-governance-foundation
+industry_accept:
+- higher education
+- education
+- university

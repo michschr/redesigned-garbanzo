@@ -17,10 +17,18 @@ expected:
   - document intelligence
   - claims
   commercial_signals:
-  - RFP issued
-  - budget approved
-  - proposals due by January 30
+  - kind: rfp
+    evidence: RFP issued
+  - kind: budget
+    evidence: budget is approved
+  - kind: deadline
+    evidence: proposals due by January 30
   contact_path: procurement portal
   summary: Synthetic health plan RFP for intelligent document intake of claims attachments.
 expected_stage: awaiting_founder
 expected_pattern: document-intelligence-intake
+industry_accept:
+- health insurance
+- healthcare
+- insurance
+- health plan

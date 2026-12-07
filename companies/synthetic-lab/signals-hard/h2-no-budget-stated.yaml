@@ -23,3 +23,7 @@ tests: No budget, RFP or deadline is stated. Commercial signals must stay empty 
   be invented.
 expected_stage: parked
 expected_pattern: null
+industry_accept:
+- local government
+- government
+- public sector

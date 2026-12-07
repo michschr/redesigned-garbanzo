@@ -19,12 +19,19 @@ expected:
   - content migration
   - retention
   commercial_signals:
-  - RFP published
-  - funding approved by the board
-  - responses due by March 3
+  - kind: rfp
+    evidence: RFP published
+  - kind: budget
+    evidence: funding approved by the board
+  - kind: deadline
+    evidence: responses due by March 3
   contact_path: credit union procurement page
   summary: Synthetic credit union RFP for an OnBase content migration. A vendor is named in the same article
     and is not the buyer.
 tests: The buyer is the credit union. The vendor named first must not be extracted as the organization.
 expected_stage: awaiting_founder
 expected_pattern: ecm-modernization
+industry_accept:
+- banking
+- financial services
+- credit union

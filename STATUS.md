@@ -18,10 +18,15 @@ Updated 2026-12-07.
 - Command Center exercised in a browser at desktop and phone widths, including an approval.
 - Schrotenboer Consulting loads, runs an empty cycle and holds no fabricated data.
 
+## First live run
+
+Run by the founder on 2026-12-07: 88% extraction accuracy against a 90% bar, $0.1462, zero
+consequential actions. The Claude adapter works against the real API. Details in EVALUATION.md.
+
 ## Not verified
 
-- Any live model call. The Anthropic adapter passes an offline check against SDK 2.17.0 with a stub
-  client and has never reached the API.
+- The fixes made after the first live run (typed commercial signals, stem matching, prompt changes).
+  They pass the dry run and need a second live run.
 - Real signal intake. No connector exists.
 
 ## Blocked on the founder

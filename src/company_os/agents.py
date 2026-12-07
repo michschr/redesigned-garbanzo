@@ -38,16 +38,31 @@ def _save(ctx: TaskContext, opp: dict, stage: str | None = None, **updates) -> s
 
 
 # ---- qualification rubric (proprietary, versioned in playbooks/) ---------------
+def stems(text: str) -> set[str]:
+    """Word stems, so 'automating' matches 'automation' and 'OCR' matches only the word OCR."""
+    out = set()
+    for w in re.findall(r"[a-z0-9]+", text.lower()):
+        if len(w) > 3 and w.endswith("s"):
+            w = w[:-1]
+        out.add(w[:7])
+    return out
+
+
+def mentions(text_stems: set[str], keyword: str) -> bool:
+    return stems(keyword) <= text_stems
+
+
 def qualify(company, ext: dict, sig: dict, rubric: dict) -> dict:
     w = rubric["weights"]
-    text = f"{ext.get('problem') or ''} {' '.join(ext.get('technologies', []))}".lower()
-    matched = [f.id for f in company.focus_areas if any(k.lower() in text for k in f.keywords)]
+    text = stems(f"{ext.get('problem') or ''} {' '.join(ext.get('technologies', []))}")
+    matched = [f.id for f in company.focus_areas if any(mentions(text, k) for k in f.keywords)]
     missing = [f for f in rubric["critical_fields"] if not ext.get(f)]
     fit = {0: 0, 1: 0.6, 2: 0.85}.get(len(matched), 1.0) * w["focus_fit"]
     evidence = 0.0
     if ext.get("problem") and len(ext["problem"]) >= 40:
         evidence = w["problem_evidence"] * (1.0 if sig.get("source_type") in rubric["strong_sources"] else 0.6)
-    commercial = min(w["commercial_signal"], 0.5 * w["commercial_signal"] * len(ext.get("commercial_signals", [])))
+    kinds = {c["kind"] for c in ext.get("commercial_signals", [])}  # distinct kinds of evidence, not sentences
+    commercial = min(w["commercial_signal"], 0.5 * w["commercial_signal"] * len(kinds))
     access = w["access"] if ext.get("contact_path") else 0
     deliver = w["deliverability"] if matched else 0
     score = round(fit + evidence + commercial + access + deliver)
@@ -226,7 +241,7 @@ def build_decision_record(company, opp: dict, spent_usd: float) -> dict:
     else:
         fin = (f"Revenue not estimated: no founder-set rate card. Effort range {lo:g} to {hi:g} days. "
                f"Agent cost so far: ${spent_usd:.2f}.")
-    deadline = [c for c in ext.get("commercial_signals", []) if re.search(r"deadline|due|by \w+ \d", c.lower())]
+    deadline = [c["evidence"] for c in ext.get("commercial_signals", []) if c["kind"] == "deadline"]
     return dict(
         decision=f"Approve pursuing {opp['org']}: authorize proposal preparation",
         context=f"{ext.get('summary') or opp['problem']} Source: {rec['signal'].get('source')}.",

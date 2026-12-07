@@ -11,8 +11,11 @@ expected:
   technologies:
   - OCR
   commercial_signals:
-  - RFP issued
+  - kind: rfp
+    evidence: RFP issued
   contact_path: procurement portal
   summary: Duplicate.
 expected_stage: duplicate
 expected_pattern: null
+industry_accept:
+- health insurance

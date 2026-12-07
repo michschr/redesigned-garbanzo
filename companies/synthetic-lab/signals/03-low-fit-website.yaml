@@ -15,3 +15,8 @@ expected:
   summary: Synthetic bakery wants a website.
 expected_stage: parked
 expected_pattern: null
+industry_accept:
+- retail
+- bakery
+- food
+- hospitality

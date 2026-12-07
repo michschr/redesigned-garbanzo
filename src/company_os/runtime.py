@@ -11,7 +11,7 @@ proposal. Tool requests it contains still go through the ToolGateway.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional
+from typing import Literal, Optional
 
 from pydantic import BaseModel
 
@@ -39,12 +39,19 @@ class ToolRequest(BaseModel):
     params_json: str = "{}"
 
 
+class CommercialSignal(BaseModel):
+    """Positive evidence that money or a timetable exists. Typed so that scoring counts
+    kinds of evidence, never the number of sentences a model chose to write."""
+    kind: Literal["rfp", "budget", "deadline", "hiring"]
+    evidence: str
+
+
 class SignalExtraction(BaseModel):
     org: Optional[str] = None
     industry: Optional[str] = None
     problem: Optional[str] = None
     technologies: list[str] = []
-    commercial_signals: list[str] = []
+    commercial_signals: list[CommercialSignal] = []
     contact_path: Optional[str] = None
     summary: str = ""
     tool_requests: list[ToolRequest] = []
@@ -66,9 +73,14 @@ SKILLS: dict[str, type[BaseModel]] = {"extract_signal": SignalExtraction, "desig
 SKILL_PROMPTS = {
     "extract_signal": (
         "You are the Revenue and Opportunity Intelligence analyst for {company}. Extract the "
-        "organization, industry, stated business problem, technologies named, commercial signals "
-        "(budget, RFP, deadline, hiring) and any public contact path from the market signal. "
-        "Use null when the text does not say. Never infer an organization or a budget."),
+        "buying organization, its industry, the stated business problem, technologies named, commercial "
+        "signals and any public contact path a vendor is invited to use. Use null or an empty list when "
+        "the text does not say. Never infer an organization, a budget or a contact path. Industry is the "
+        "one field you may infer, from what the organization evidently is. A commercial signal is positive "
+        "evidence only: an RFP or procurement that has been issued (rfp), money that has been approved or "
+        "allocated (budget), a stated date the buyer must meet or responses are due (deadline), or a role "
+        "being hired for this work (hiring). Interest, evaluation, size of the organization, or a statement "
+        "that something has not happened are not commercial signals."),
     "design_solution": (
         "You are the Solutions Architect for {company}. Using the qualified opportunity and the "
         "candidate solution patterns, write a solution brief sized for a solo consultant. State "

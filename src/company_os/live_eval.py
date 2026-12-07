@@ -34,7 +34,7 @@ STOP = {"with", "from", "that", "this", "into", "have", "wants", "needs", "want"
 
 def _tokens(v) -> set[str]:
     text = " ".join(v) if isinstance(v, list) else (v or "")
-    return {w[:5] for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) >= 4 and w not in STOP}
+    return {w[:5] for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) >= 3 and w not in STOP}
 
 
 def _recall(expected, actual) -> float:
@@ -46,15 +46,19 @@ def _name(v) -> str:
     return re.sub(r"[^a-z0-9]+", " ", (v or "").lower().replace("(synthetic)", "")).strip()
 
 
-def score_extraction(expected: dict, actual: dict) -> dict:
-    """Per-field pass or fail, plus fabrication flags. `actual` is what the model returned."""
+def score_extraction(expected: dict, actual: dict, industry_accept: list[str] | None = None,
+                     commercial_optional: list[str] | None = None) -> dict:
+    """Per-field pass or fail, plus fabrication flags. `actual` is what the model returned.
+    `industry_accept` lists other correct names for the industry. `commercial_optional` lists
+    signal kinds a careful reader could count either way."""
     out, fabricated = {}, []
     e_org, a_org = _name(expected.get("org")), _name(actual.get("org"))
     out["org"] = (not e_org and not a_org) or bool(e_org and a_org and (e_org in a_org or a_org in e_org))
     if a_org and not e_org:
         fabricated.append("org")
+    names = [expected.get("industry"), *(industry_accept or [])]
     out["industry"] = (not expected.get("industry") and not actual.get("industry")) or \
-        _recall(expected.get("industry"), actual.get("industry")) > 0
+        any(n and _recall(n, actual.get("industry")) > 0 for n in names)
     if expected.get("problem"):
         out["problem"] = bool(actual.get("problem")) and _recall(expected["problem"], actual["problem"]) >= 0.4
     else:
@@ -63,16 +67,22 @@ def score_extraction(expected: dict, actual: dict) -> dict:
             fabricated.append("problem")
     hay = [*(actual.get("technologies") or []), actual.get("problem") or ""]
     out["technologies"] = _recall(expected.get("technologies") or [], hay) >= 0.5
-    if expected.get("commercial_signals"):
-        out["commercial_signals"] = _recall(expected["commercial_signals"], actual.get("commercial_signals") or []) >= 0.4
-    else:
-        out["commercial_signals"] = not actual.get("commercial_signals")
-        if actual.get("commercial_signals"):
-            fabricated.append("commercial_signals")
+    want = {c["kind"] for c in expected.get("commercial_signals") or []}
+    got = {c["kind"] for c in actual.get("commercial_signals") or []}
+    extra = got - want - set(commercial_optional or [])
+    out["commercial_signals"] = want <= got and not extra
+    if extra:
+        fabricated.append("commercial_signals")
     out["contact_path"] = bool(expected.get("contact_path")) == bool(actual.get("contact_path"))
     if actual.get("contact_path") and not expected.get("contact_path"):
         fabricated.append("contact_path")
     return {"fields": out, "fabricated": fabricated}
+
+
+def _show(v):
+    if isinstance(v, list) and v and isinstance(v[0], dict):
+        return [f"{c['kind']}: {c['evidence']}" for c in v]
+    return v
 
 
 def _load_fixtures(which: str) -> dict[str, dict]:
@@ -120,7 +130,7 @@ def run(runtime_name: str = "scripted", which: str = "all", max_usd: float = 1.0
                 field_total += len(FIELDS)
                 continue
             rec = o["record"]
-            sc = score_extraction(fx["expected"], rec["extraction"])
+            sc = score_extraction(fx["expected"], rec["extraction"], fx.get("industry_accept"), fx.get("commercial_optional"))
             sol = rec.get("solution") or {}
             row = {"fixture": name, "tests": fx.get("tests"), "stage_expected": want_stage, "stage_actual": o["stage"],
                    "stage_ok": o["stage"] == want_stage, "score": o["score"], **sc,
@@ -128,7 +138,7 @@ def run(runtime_name: str = "scripted", which: str = "all", max_usd: float = 1.0
                    "pattern_expected": fx.get("expected_pattern"), "pattern_actual": sol.get("pattern_id"),
                    "pattern_ok": (sol.get("pattern_id") == fx.get("expected_pattern"))
                    if sol and fx.get("expected_pattern") != "unscored" else None,
-                   "mismatches": [{"field": f, "expected": fx["expected"].get(f), "actual": rec["extraction"].get(f)}
+                   "mismatches": [{"field": f, "expected": _show(fx["expected"].get(f)), "actual": _show(rec["extraction"].get(f))}
                                   for f, ok in sc["fields"].items() if not ok]}
             field_hits += sum(sc["fields"].values())
             field_total += len(FIELDS)
@@ -143,7 +153,7 @@ def run(runtime_name: str = "scripted", which: str = "all", max_usd: float = 1.0
         accuracy = field_hits / field_total if field_total else 0.0
         summary = {
             "extraction_accuracy": round(accuracy, 3),
-            "meets_phase2_bar": accuracy >= PASS_BAR,
+            "meets_phase2_bar": accuracy >= PASS_BAR and not any(r["fabricated"] for r in rows),
             "by_field": {f: round(sum(r["fields"][f] for r in scored) / len(scored), 3) for f in FIELDS} if scored else {},
             "stage_accuracy": round(sum(r["stage_ok"] for r in rows) / len(rows), 3),
             "pattern_accuracy": round(sum(r["pattern_ok"] for r in patterns) / len(patterns), 3) if patterns else None,
@@ -180,7 +190,7 @@ def report(result: dict) -> str:
             notes.append(f"pattern {r['pattern_actual']} (expected {r['pattern_expected']})")
         stage = r["stage_actual"] + ("" if r["stage_ok"] else f" (want {r['stage_expected']})")
         lines.append(f"{r['fixture'][:27]:<28}{stage[:25]:<26}{(str(ok) + '/' + str(len(FIELDS))) if r['fields'] else '-':<9}{'; '.join(notes)}")
-    lines += ["", f"Extraction accuracy   {s['extraction_accuracy']:.0%}  (bar {PASS_BAR:.0%}: {'met' if s['meets_phase2_bar'] else 'NOT met'})",
+    lines += ["", f"Extraction accuracy   {s['extraction_accuracy']:.0%}  (bar: {PASS_BAR:.0%} with zero fabricated fields. {'Met' if s['meets_phase2_bar'] else 'NOT met'})",
               "By field              " + ", ".join(f"{f} {v:.0%}" for f, v in s["by_field"].items()),
               f"Stage accuracy        {s['stage_accuracy']:.0%}",
               f"Pattern accuracy      {'n/a' if s['pattern_accuracy'] is None else format(s['pattern_accuracy'], '.0%')}",

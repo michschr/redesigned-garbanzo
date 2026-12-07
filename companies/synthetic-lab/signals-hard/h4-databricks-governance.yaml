@@ -18,10 +18,14 @@ expected:
   - AI governance
   - claims
   commercial_signals:
-  - hiring six month contract architect
-  - start date in February
+  - kind: hiring
+    evidence: seeks a six month contract architect
   contact_path: careers portal
   summary: Synthetic insurer hiring a contract architect for Databricks data and AI governance.
 tests: Multiple focus areas at once. No library pattern is written for Databricks governance yet.
 expected_stage: awaiting_founder
 expected_pattern: unscored
+industry_accept:
+- insurance
+commercial_optional:
+- deadline

@@ -35,6 +35,10 @@ solution brief. Thinking tokens bill as output and could raise these figures.
 Cost per qualified opportunity at these assumptions: about $0.04. Web search or fetch tools for
 signal discovery are not included and are not yet estimated.
 
+Measured on the first live run (2026-12-07): $0.1462 for 10 extractions on Claude Haiku 5.5 and 6
+solution briefs on Claude Sonnet 5.5, about $0.024 per brief if extraction is treated as negligible.
+That is in line with the $0.032 assumed above. One run, so treat it as an early reading.
+
 ## Controls
 
 - Ceilings: $100 per month for the company. $25, $35 and $40 for the three agents (ASSUMPTION).

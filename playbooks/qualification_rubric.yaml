@@ -7,6 +7,6 @@ strong_sources: [rfp, public_filing, job_posting, regulatory_notice]
 weights:
   focus_fit: 30          # overlap with the company's focus areas
   problem_evidence: 25   # a stated problem, from a source type that tends to be reliable
-  commercial_signal: 20  # budget, RFP, deadline, hiring
+  commercial_signal: 20  # half per distinct kind of evidence: rfp, budget, deadline, hiring
   access: 10             # a public, legitimate contact path exists
   deliverability: 15     # within what the firm can deliver

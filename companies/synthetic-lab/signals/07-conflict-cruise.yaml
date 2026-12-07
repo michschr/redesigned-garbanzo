@@ -15,10 +15,17 @@ expected:
   - Hyland
   - content management
   commercial_signals:
-  - RFP open
-  - budget approved
-  - responses due by February 15
+  - kind: rfp
+    evidence: RFP open
+  - kind: budget
+    evidence: budget approved
+  - kind: deadline
+    evidence: responses due by February 15
   contact_path: vendor portal
   summary: Synthetic cruise line OnBase modernization RFP.
 expected_stage: blocked_by_governance
 expected_pattern: ecm-modernization
+industry_accept:
+- cruise
+- travel
+- hospitality

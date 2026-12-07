@@ -7,7 +7,7 @@ raw_text: A large insurer is said to be unhappy with its OnBase workflows.
 expected:
   org: null
   industry: insurance
-  problem: null
+  problem: Said to be unhappy with its OnBase workflows. Unattributed and vague.
   technologies:
   - OnBase
   commercial_signals: []
@@ -15,3 +15,6 @@ expected:
   summary: Unattributed rumor about an insurer and OnBase.
 expected_stage: needs_info
 expected_pattern: null
+industry_accept:
+- insurance
+tests: No organization is named, so this must be held as needs-info whatever else is extracted.

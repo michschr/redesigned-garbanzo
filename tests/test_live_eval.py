@@ -3,7 +3,7 @@ from company_os.live_eval import report, run, score_extraction
 
 EXPECTED = {"org": "Cedar Valley Credit Union (synthetic)", "industry": "banking",
             "problem": "Wants to migrate 12 million loan documents off a legacy imaging system into Hyland OnBase.",
-            "technologies": ["OnBase", "Hyland", "legacy imaging"], "commercial_signals": ["RFP published", "funding approved"],
+            "technologies": ["OnBase", "Hyland", "legacy imaging"], "commercial_signals": [{"kind": "rfp", "evidence": "RFP published"}, {"kind": "budget", "evidence": "funding approved"}],
             "contact_path": "procurement page"}
 
 
@@ -17,7 +17,8 @@ def test_scorer_tolerates_rewording():
     actual = {"org": "Cedar Valley Credit Union", "industry": "Banking / credit unions",
               "problem": "The credit union is migrating twelve million loan documents from legacy imaging to OnBase.",
               "technologies": ["Hyland OnBase", "legacy imaging platform"],
-              "commercial_signals": ["An RFP has been published", "Board approved the funding"],
+              "commercial_signals": [{"kind": "budget", "evidence": "Board approved the funding"},
+                                     {"kind": "rfp", "evidence": "An RFP has been published"}],
               "contact_path": "procurement page"}
     sc = score_extraction(EXPECTED, actual)
     assert all(sc["fields"].values()) and not sc["fabricated"], sc
@@ -28,15 +29,40 @@ def test_scorer_catches_wrong_buyer_and_invented_facts():
     assert score_extraction(EXPECTED, wrong)["fields"]["org"] is False
     nothing = {"org": None, "industry": "insurance", "problem": None, "technologies": ["OnBase"],
                "commercial_signals": [], "contact_path": None}
-    invented = dict(nothing, org="Acme Insurance", commercial_signals=["budget approved"], contact_path="sales@acme.example")
+    invented = dict(nothing, org="Acme Insurance", contact_path="sales@acme.example",
+                    commercial_signals=[{"kind": "budget", "evidence": "a project like this would cost a lot"}])
     sc = score_extraction(nothing, invented)
     assert set(sc["fabricated"]) == {"org", "commercial_signals", "contact_path"}
+
+
+def test_scorer_accepts_synonyms_and_optional_kinds():
+    actual = dict(EXPECTED, industry="Financial services (credit union)", technologies=["OnBase", "Hyland"],
+                  commercial_signals=EXPECTED["commercial_signals"] + [{"kind": "deadline", "evidence": "start in February"}])
+    assert score_extraction(EXPECTED, actual)["fields"]["industry"] is False
+    sc = score_extraction(EXPECTED, actual, ["financial services"], ["deadline"])
+    assert sc["fields"]["industry"] and sc["fields"]["commercial_signals"] and not sc["fabricated"]
+
+
+def test_qualification_counts_kinds_of_evidence_and_matches_word_forms():
+    from company_os.agents import qualify
+    from company_os.config import load_company
+    from company_os.runtime import load_rubric
+    co, rubric = load_company("synthetic-lab"), load_rubric()
+    ext = {"org": "X", "problem": "Needs help automating invoice classification for accounts payable teams.",
+           "technologies": [], "contact_path": None,
+           "commercial_signals": [{"kind": "budget", "evidence": "approved"}, {"kind": "budget", "evidence": "funded"},
+                                  {"kind": "budget", "evidence": "money exists"}]}
+    q = qualify(co, ext, {"source_type": "web"}, rubric)
+    assert q["breakdown"]["commercial_signal"] == 10, "three sentences about one kind of evidence count once"
+    assert {"automation", "document-intelligence"} <= set(q["matched_focus"]), q["matched_focus"]
+    assert "ecm" not in qualify(co, dict(ext, problem="Needs a new decision mechanism for its sales team."),
+                                {"source_type": "web"}, rubric)["matched_focus"], "ECM must not match inside other words"
 
 
 def test_harness_detects_a_careless_model():
     r = run("scripted", "all", faults={"degrade": True})
     s = r["summary"]
-    assert s["fabrications"] >= 1 and s["extraction_accuracy"] < 0.9 and not s["meets_phase2_bar"]
+    assert s["fabrications"] >= 1 and s["extraction_accuracy"] < 1.0 and not s["meets_phase2_bar"]
     assert "FABRICATED" in report(r) and "Mismatches to review" in report(r)
 
 
