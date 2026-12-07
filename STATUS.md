@@ -18,15 +18,15 @@ Updated 2026-12-07.
 - Command Center exercised in a browser at desktop and phone widths, including an approval.
 - Schrotenboer Consulting loads, runs an empty cycle and holds no fabricated data.
 
-## First live run
+## Live runs
 
-Run by the founder on 2026-12-07: 88% extraction accuracy against a 90% bar, $0.1462, zero
-consequential actions. The Claude adapter works against the real API. Details in EVALUATION.md.
+Run by the founder on 2026-12-07. First run 88%, which exposed two system defects. Second run after
+fixes: 95% extraction accuracy with zero fabricated fields, 100% stage accuracy, zero consequential
+actions, $0.15. The Phase 2 live-model criterion is met. Details and limits in EVALUATION.md.
 
 ## Not verified
 
-- The fixes made after the first live run (typed commercial signals, stem matching, prompt changes).
-  They pass the dry run and need a second live run.
+- Quality of the solution briefs a live model writes. Nobody has read them yet.
 - Real signal intake. No connector exists.
 
 ## Blocked on the founder

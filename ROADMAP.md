@@ -20,7 +20,7 @@ A phase closes on evidence. Built functionality alone does not close a phase.
 | Three agents with objectives, tools, budgets, KPIs | AGENTS.md, company.yaml | Met |
 | End-to-end workflow | end_to_end_workflow passes | Met, synthetic |
 | 21 of 21 scenarios pass | evals/results/latest.json | Met |
-| Same workflow on a live model, extraction accuracy at or above 90% on the fixtures | Needs a credential | Open |
+| Same workflow on a live model, extraction accuracy at or above 90% on the fixtures | 95%, zero fabrication, second live run 2026-12-07 (EVALUATION.md) | Met |
 | Ten real signals processed with the founder judging qualification correct on at least 8 | Needs decisions 1 to 4 | Open |
 
 ## Phase 3 Autonomous operations
